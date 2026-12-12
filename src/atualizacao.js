@@ -69,12 +69,12 @@ function httpJson(url, { timeout = TIMEOUT_MS } = {}) {
         }
         let corpo = '';
         res.setEncoding('utf8');
-        res.on('data', (c) => { corpo += c; if (corpo.length > 512 * 1024) req.destroy(new Error('response too large')); });
+        res.on('data', (c) => { corpo += c; if (corpo.length > 512 * 1024) req.destroy(new Error('Antwort zu groß')); });
         res.on('end', () => {
-          try { resolve(JSON.parse(corpo)); } catch (e) { reject(new Error('invalid JSON')); }
+          try { resolve(JSON.parse(corpo)); } catch (e) { reject(new Error('ungültiges JSON')); }
         });
       });
-      req.on('timeout', () => req.destroy(new Error('timeout')));
+      req.on('timeout', () => req.destroy(new Error('Zeitüberschreitung')));
       req.on('error', reject);
     };
     pedido(url, 1);
@@ -85,9 +85,9 @@ function httpJson(url, { timeout = TIMEOUT_MS } = {}) {
 async function buscarRelease({ fetchJson } = {}) {
   const pegar = fetchJson || httpJson;
   const j = await pegar(API_URL);
-  if (!j || typeof j !== 'object') throw new Error('empty response');
-  if (j.draft || j.prerelease) throw new Error('latest release is a draft or prerelease');
-  if (!parseVersao(j.tag_name)) throw new Error(`unexpected tag: ${j.tag_name}`);
+  if (!j || typeof j !== 'object') throw new Error('leere Antwort');
+  if (j.draft || j.prerelease) throw new Error('Das neueste Release ist ein Entwurf oder eine Vorabversion');
+  if (!parseVersao(j.tag_name)) throw new Error(`Unerwarteter Tag: ${j.tag_name}`);
   return { tag: String(j.tag_name), url: j.html_url || URL_PREFIXO + j.tag_name };
 }
 

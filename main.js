@@ -69,7 +69,7 @@ function decifrarSegredo(enc) {
 
 function lerArquivoConfig() {
   for (const f of [configFile, configFile + '.bak']) {
-    try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (f !== configFile) registrar('config.json unreadable: using the backup copy'); return j; }
+    try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (f !== configFile) registrar('config.json nicht lesbar: Sicherungskopie wird verwendet'); return j; }
     catch (e) { if (e.code !== 'ENOENT') registrar(`${path.basename(f)} unreadable: ${e.message}`); }
   }
   return {};
@@ -82,9 +82,9 @@ function loadConfig() {
   for (const k of SECRET_KEYS) {
     if (raw[k + 'Enc']) {
       try { cfg[k] = decifrarSegredo(raw[k + 'Enc']); registrar(`${k}: read (${cfg[k].length})`); }
-      catch (e) { cfg[k] = ''; naoLidos[k] = raw[k + 'Enc']; registrar(`${k}: could NOT decrypt (kept in the file): ${e.message}`); }
+      catch (e) { cfg[k] = ''; naoLidos[k] = raw[k + 'Enc']; registrar(`${k}: konnte NICHT entschlüsselt werden (bleibt in der Datei): ${e.message}`); }
       delete cfg[k + 'Enc'];
-    } else if (raw[k]) registrar(`${k}: in plain text (will be encrypted)`);
+    } else if (raw[k]) registrar(`${k}: im Klartext (wird verschlüsselt)`);
   }
   return cfg;
 }
@@ -140,7 +140,7 @@ function createWindow() {
     e.preventDefault();
     win.hide();
     if (!config.trayHintShown && tray) {
-      tray.displayBalloon({ title: 'Tele2Drive', content: 'Still running here in the tray. The drive stays mounted.', iconType: 'info' });
+      tray.displayBalloon({ title: 'Tele2Drive', content: 'Läuft weiter im Infobereich. Das Laufwerk bleibt eingebunden.', iconType: 'info' });
       config.trayHintShown = true; saveConfig(config);
     }
   });
@@ -149,13 +149,13 @@ function createWindow() {
 function updateTray(state) {
   if (!tray) return;
   const m = state && state.mounted;
-  tray.setToolTip(m ? `Tele2Drive — drive ${m.letter}: mounted` : 'Tele2Drive');
+  tray.setToolTip(m ? `Tele2Drive – Laufwerk ${m.letter}: eingebunden` : 'Tele2Drive');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open Tele2Drive', click: () => { win.show(); win.focus(); } },
-    m ? { label: `Open drive ${m.letter}:`, click: () => shell.openPath(`${m.letter}:\\`) } : { label: 'Mount drive', enabled: state && state.status === 'conectado', click: () => doMount() },
-    m ? { label: 'Unmount', click: () => engine.unmount() } : { type: 'separator' },
+    { label: 'Tele2Drive öffnen', click: () => { win.show(); win.focus(); } },
+    m ? { label: `Laufwerk ${m.letter}: öffnen`, click: () => shell.openPath(`${m.letter}:\\`) } : { label: 'Laufwerk einbinden', enabled: state && state.status === 'conectado', click: () => doMount() },
+    m ? { label: 'Trennen', click: () => engine.unmount() } : { type: 'separator' },
     { type: 'separator' },
-    { label: 'Quit', click: () => quitApp() },
+    { label: 'Beenden', click: () => quitApp() },
   ]));
 }
 
@@ -165,14 +165,14 @@ function instalarWinfsp() {
   if (winfspInstalled()) return Promise.resolve(true);
   if (!fs.existsSync(winfspMsi)) return Promise.resolve(false);
   if (instalandoWinfsp) return instalandoWinfsp;
-  engine.log('Installing WinFsp (drive component). Confirm the Windows prompt...');
+  engine.log('WinFsp (Laufwerkskomponente) wird installiert. Bestätige die Windows-Abfrage...');
   instalandoWinfsp = new Promise((resolve) => {
     const p = spawn(path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'msiexec.exe'), ['/i', winfspMsi, '/passive', '/norestart'], { windowsHide: false });
     p.on('error', () => resolve(-1));
     p.on('exit', (code) => resolve(code));
   }).then((code) => {
     const ok = winfspInstalled();
-    engine.log(ok ? 'WinFsp installed: the drive has no size limit.' : `WinFsp was not installed (code ${code}). The drive will run in limited mode.`);
+    engine.log(ok ? 'WinFsp installiert: Das Laufwerk hat keine Größenbeschränkung.' : `WinFsp wurde nicht installiert (Code ${code}). Das Laufwerk läuft im eingeschränkten Modus.`);
     instalandoWinfsp = null;
     engine._emit();
     return ok;
@@ -188,13 +188,13 @@ async function doMount(letter) {
     await instalarWinfsp();
   }
   try { return await engine.mount(letter); }
-  catch (e) { engine.log('Error mounting:', e.message); throw e; }
+  catch (e) { engine.log('Fehler beim Einbinden:', e.message); throw e; }
 }
 
 async function quitApp() {
   const busy = engine && engine.server && [...engine.server.active.values()].some((a) => a.type === 'enviando' || a.type === 'recebendo');
   if (busy) {
-    const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['Wait', 'Quit anyway'], defaultId: 0, cancelId: 0, title: 'Upload in progress', message: 'Files are being sent to Telegram right now. If you quit, those copies are interrupted and Windows will warn that they did not finish: just copy them again later.' });
+    const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['Warten', 'Trotzdem beenden'], defaultId: 0, cancelId: 0, title: 'Upload läuft', message: 'Gerade werden Dateien an Telegram gesendet. Wenn du jetzt beendest, werden diese Kopien abgebrochen und Windows meldet, dass sie nicht fertig wurden: Kopiere sie einfach später noch einmal.' });
     if (r.response === 0) return;
   }
   quitting = true;
@@ -222,7 +222,7 @@ app.whenReady().then(async () => {
   // reconecta sozinho e monta se estava configurado
   try {
     await engine.resume();
-  } catch (e) { engine.log('Did not reconnect:', e.message); }
+  } catch (e) { engine.log('Keine erneute Verbindung:', e.message); }
   engine.refreshLetters();
 });
 
@@ -232,18 +232,18 @@ app.on('before-quit', (e) => { if (!quitting) { e.preventDefault(); quitApp(); }
 // ---------- IPC (só invoke; o renderer não tem Node) ----------
 const wrap = (fn) => async (_e, ...args) => {
   try { return { ok: true, data: await fn(...args) }; }
-  catch (e) { const m = traduz(e); if (engine) engine.log('Error:', m); return { ok: false, error: m }; }
+  catch (e) { const m = traduz(e); if (engine) engine.log('Fehler:', m); return { ok: false, error: m }; }
 };
 function traduz(e) {
   const m = e.errorMessage || e.message || String(e);
   const map = {
-    PHONE_NUMBER_INVALID: 'Invalid phone number. Include the country code, e.g. +1 555 000 0000',
-    PHONE_CODE_INVALID: 'Wrong code.',
-    PHONE_CODE_EXPIRED: 'The code expired. Request another one.',
-    PASSWORD_HASH_INVALID: 'Wrong two-step verification password.',
-    API_ID_INVALID: 'This Telegram app key is not valid. Check the api_id and api_hash in Options.',
-    FLOOD_WAIT: 'Too many attempts. Wait a few minutes.',
-    PHONE_NUMBER_BANNED: 'This number is banned by Telegram.',
+    PHONE_NUMBER_INVALID: 'Ungültige Telefonnummer. Gib die Ländervorwahl mit an, z. B. +49 151 23456789',
+    PHONE_CODE_INVALID: 'Falscher Code.',
+    PHONE_CODE_EXPIRED: 'Der Code ist abgelaufen. Fordere einen neuen an.',
+    PASSWORD_HASH_INVALID: 'Falsches Passwort für die zweistufige Bestätigung.',
+    API_ID_INVALID: 'Dieser Telegram-App-Schlüssel ist ungültig. Prüfe api_id und api_hash in den Optionen.',
+    FLOOD_WAIT: 'Zu viele Versuche. Warte ein paar Minuten.',
+    PHONE_NUMBER_BANNED: 'Diese Nummer wurde von Telegram gesperrt.',
   };
   for (const k of Object.keys(map)) if (m.includes(k)) return map[k];
   return m;
@@ -261,7 +261,7 @@ ipcMain.handle('montar', wrap((letter) => doMount(letter)));
 ipcMain.handle('desmontar', wrap(() => engine.unmount()));
 ipcMain.handle('instalarWinfsp', wrap(async () => {
   const ok = await instalarWinfsp();
-  if (!ok) throw new Error('WinFsp was not installed. Try again and click "Yes" when Windows asks for permission.');
+  if (!ok) throw new Error('WinFsp wurde nicht installiert. Versuch es noch einmal und klicke auf „Ja“, wenn Windows nach der Berechtigung fragt.');
   // estava no modo limitado: remonta no modo completo
   if (engine.mounter.letter && engine.mounter.mode !== 'rclone') { const L = engine.mounter.letter; await engine.unmount(); await doMount(L); }
   return true;
@@ -310,10 +310,10 @@ ipcMain.handle('salvarOpcoes', wrap(async (o) => {
   return true;
 }));
 ipcMain.handle('escolherPastaCache', wrap(async () => {
-  const r = await dialog.showOpenDialog(win, { title: 'Tele2Drive cache folder', properties: ['openDirectory', 'createDirectory'], defaultPath: engine._pastaCache() });
+  const r = await dialog.showOpenDialog(win, { title: 'Tele2Drive-Cache-Ordner', properties: ['openDirectory', 'createDirectory'], defaultPath: engine._pastaCache() });
   if (r.canceled || !r.filePaths[0]) return null;
   const p = r.filePaths[0];
-  if (engine.mounter.letter && p.toUpperCase().startsWith(engine.mounter.letter + ':')) throw new Error('The cache cannot live inside the Tele2Drive drive itself.');
+  if (engine.mounter.letter && p.toUpperCase().startsWith(engine.mounter.letter + ':')) throw new Error('Der Cache kann nicht im Tele2Drive-Laufwerk selbst liegen.');
   return path.join(p, 'Tele2Drive-cache');
 }));
 ipcMain.handle('cifraLigar', wrap((senha) => engine.ligarCifra(senha)));
@@ -331,7 +331,7 @@ ipcMain.handle('verificarAtualizacao', wrap(async (forcar) => {
       const r = await atualizacao.buscarRelease();
       config.atualizacao = { checadoEm: Date.now(), tag: r.tag, url: r.url };
     } catch (e) {
-      registrar(`update check failed: ${e.message}`);
+      registrar(`Update-Prüfung fehlgeschlagen: ${e.message}`);
       config.atualizacao = { ...(config.atualizacao || {}), checadoEm: Date.now() };
       saveConfig(config);
       if (forcar) throw e;
@@ -347,7 +347,7 @@ ipcMain.handle('verificarAtualizacao', wrap(async (forcar) => {
 }));
 
 ipcMain.handle('ignorarAtualizacao', wrap(async (versao) => {
-  if (!atualizacao.parseVersao(versao)) throw new Error('Unknown version.');
+  if (!atualizacao.parseVersao(versao)) throw new Error('Unbekannte Version.');
   config.atualizacaoIgnorada = String(versao);
   saveConfig(config);
   return true;
@@ -356,7 +356,7 @@ ipcMain.handle('ignorarAtualizacao', wrap(async (versao) => {
 ipcMain.handle('abrirAtualizacao', wrap(async () => {
   const url = (config.atualizacao && config.atualizacao.url) || '';
   // never open anything but this project's own release pages
-  if (!url.startsWith(`https://github.com/${atualizacao.REPO}/releases/`)) throw new Error('No release page to open yet.');
+  if (!url.startsWith(`https://github.com/${atualizacao.REPO}/releases/`)) throw new Error('Noch keine Release-Seite zum Öffnen vorhanden.');
   await shell.openExternal(url);
   return true;
 }));
