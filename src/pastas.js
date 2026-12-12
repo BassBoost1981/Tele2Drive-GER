@@ -111,7 +111,7 @@ class Pastas {
 
   _agendar() {
     clearTimeout(this._timer);
-    this._timer = setTimeout(() => this.processarPendentes().catch((x) => this.log('Folders:', x.errorMessage || x.message)), 8000);
+    this._timer = setTimeout(() => this.processarPendentes().catch((x) => this.log('Ordner:', x.errorMessage || x.message)), 8000);
   }
 
   /** Cria canais das pastas novas e move para o canal certo os arquivos que mudaram de pasta. */

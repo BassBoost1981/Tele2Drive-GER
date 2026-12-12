@@ -70,7 +70,7 @@ function decifrarSegredo(enc) {
 function lerArquivoConfig() {
   for (const f of [configFile, configFile + '.bak']) {
     try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (f !== configFile) registrar('config.json nicht lesbar: Sicherungskopie wird verwendet'); return j; }
-    catch (e) { if (e.code !== 'ENOENT') registrar(`${path.basename(f)} unreadable: ${e.message}`); }
+    catch (e) { if (e.code !== 'ENOENT') registrar(`${path.basename(f)} nicht lesbar: ${e.message}`); }
   }
   return {};
 }
@@ -78,10 +78,10 @@ function lerArquivoConfig() {
 function loadConfig() {
   const raw = lerArquivoConfig();
   const cfg = { ...raw };
-  registrar(`--- Starting v${app.getVersion()} (${app.isPackaged ? 'installed' : 'dev'}) data=${dataDir} encryption=${safeStorage.isEncryptionAvailable()}`);
+  registrar(`--- Start v${app.getVersion()} (${app.isPackaged ? 'installiert' : 'dev'}) data=${dataDir} encryption=${safeStorage.isEncryptionAvailable()}`);
   for (const k of SECRET_KEYS) {
     if (raw[k + 'Enc']) {
-      try { cfg[k] = decifrarSegredo(raw[k + 'Enc']); registrar(`${k}: read (${cfg[k].length})`); }
+      try { cfg[k] = decifrarSegredo(raw[k + 'Enc']); registrar(`${k}: gelesen (${cfg[k].length})`); }
       catch (e) { cfg[k] = ''; naoLidos[k] = raw[k + 'Enc']; registrar(`${k}: konnte NICHT entschlüsselt werden (bleibt in der Datei): ${e.message}`); }
       delete cfg[k + 'Enc'];
     } else if (raw[k]) registrar(`${k}: im Klartext (wird verschlüsselt)`);

@@ -281,8 +281,8 @@ class Engine {
    * até conseguir. Só pede login de novo se o Telegram disser que a sessão foi encerrada.
    */
   async resume() {
-    if (!this._api() || !this.config.session) { this.log(`No saved login (key: ${this._api() ? 'ok' : 'missing'}, session: ${this.config.session ? 'ok' : 'empty'}). Showing login.`); this.status = 'desconectado'; this._emit(); return false; }
-    this.log('Anmeldung mit der gespeicherten Anmeldung...');
+    if (!this._api() || !this.config.session) { this.log(`Keine gespeicherte Anmeldung (Schlüssel: ${this._api() ? 'ok' : 'fehlt'}, Sitzung: ${this.config.session ? 'ok' : 'leer'}). Anmeldung wird angezeigt.`); this.status = 'desconectado'; this._emit(); return false; }
+    this.log('Anmeldung mit den gespeicherten Zugangsdaten...');
     this.status = 'reconectando';
     this._emit();
     for (let t = 0; this.status === 'reconectando'; t++) {
@@ -383,7 +383,7 @@ class Engine {
       }
     } catch (e) { this.log('Der Index konnte nicht aus dem Kanal gelesen werden:', e.message); }
     migrarCategorias(this.index, this.log);
-    this.log(`Index: ${this.index.stats().files} files, ${this.index.stats().dirs} folders.`);
+    this.log(`Index: ${this.index.stats().files} Dateien, ${this.index.stats().dirs} Ordner.`);
   }
 
   // ---------- Vários computadores: o índice no canal é mesclado com o local ----------
@@ -409,7 +409,7 @@ class Engine {
     if (prevParts.length) this.apagarOrfas(prevParts).catch(() => {});
     this._carregarChave();
     const depois = this.index.stats().files;
-    this.log(`Changes from another computer applied (${depois - antes >= 0 ? '+' : ''}${depois - antes} files).`);
+    this.log(`Änderungen von einem anderen Computer übernommen (${depois - antes >= 0 ? '+' : ''}${depois - antes} Dateien).`);
     this._emit();
   }
 
@@ -498,10 +498,10 @@ class Engine {
     this._sync = (async () => {
       try {
         await this.buscarMudancas().catch((e) => this.log('Konnte nicht nach Änderungen suchen:', e.message));
-        await this.cicloPastas(true).catch((e) => this.log('Folders:', e.errorMessage || e.message));
+        await this.cicloPastas(true).catch((e) => this.log('Ordner:', e.errorMessage || e.message));
         const chats = Object.values(this.index.meta.sync?.chats || {}).filter((c) => c.on);
         if (!chats.length) { this.index.meta.sync = this.index.meta.sync || {}; this.index.meta.sync.ultimo = Date.now(); this.index.changed(); return 0; }
-        this.log(`Sincronizando ${chats.length} conversa(s)...`);
+        this.log(`Synchronisiere ${chats.length} Chat(s)...`);
         this._emit();
         const n = await importarConversas(this.tg, this.index, chats, {
           log: this.log,
@@ -534,7 +534,7 @@ class Engine {
     };
     this._tSync = setInterval(auto, 30 * 1000);
     this._tSync1 = setTimeout(auto, 21 * 1000);
-    const pastas = () => { if (!this._sync) this.cicloPastas(false).catch((e) => this.log('Folders:', e.errorMessage || e.message)); };
+    const pastas = () => { if (!this._sync) this.cicloPastas(false).catch((e) => this.log('Ordner:', e.errorMessage || e.message)); };
     this._tPastas = setInterval(pastas, 2 * 60 * 1000);
     this._tPastas1 = setTimeout(pastas, 10 * 1000);
   }
