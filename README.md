@@ -1,266 +1,294 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" alt="Tele2Drive icon">
+  <img src="assets/icon.png" width="128" alt="Tele2Drive-Symbol">
 </p>
 
 <h1 align="center">Tele2Drive</h1>
 
 <p align="center">
-  <b>Turn Telegram into an unlimited drive on Windows.</b><br>
-  A drive letter in File Explorer (e.g. <code>T:</code>) with everything stored in a private channel of your own Telegram account.
+  <b>Telegram als unbegrenztes Laufwerk unter Windows.</b><br>
+  Ein Laufwerksbuchstabe im Explorer (z. B. <code>T:</code>), und alles liegt in einem privaten Kanal deines eigenen Telegram-Kontos.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.11.1%20beta-2AABEE?style=for-the-badge" alt="Version 0.11.1 beta">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2B2B2B?style=for-the-badge&logo=windows" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/UI-English-3DFF9A?style=for-the-badge" alt="English UI">
+  <img src="https://img.shields.io/badge/Version-0.11.1%20beta-2AABEE?style=for-the-badge" alt="Version 0.11.1 beta">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2B2B2B?style=for-the-badge&logo=windows" alt="Windows 10 und 11">
+  <img src="https://img.shields.io/badge/Sprache-Deutsch-FFCC00?style=for-the-badge" alt="Deutsche Oberfläche">
 </p>
 
 > [!IMPORTANT]
-> **This is an unofficial English fork.** Tele2Drive is a modified copy of
-> [Xerife TeleDisco](https://github.com/XerifeTech-code/xerife-teledisco) by **Xerife Tech**,
-> translated to English and rebranded. All credit for the original program goes to Xerife Tech.
-> This fork is not affiliated with Xerife Tech or with Telegram.
+> **Das ist eine inoffizielle deutsche Version.** Tele2Drive-GER basiert auf dem englischen Fork
+> [Tele2Drive](https://github.com/dimzfrantic/Tele2Drive) von **dimzfrantic**, einer angepassten
+> Kopie von [Xerife TeleDisco](https://github.com/XerifeTech-code/xerife-teledisco) von
+> **Xerife Tech**. Alle Anerkennung für das ursprüngliche Programm gebührt Xerife Tech.
+> Diese Version steht in keiner Verbindung zu Xerife Tech, dimzfrantic oder Telegram.
 
 > [!WARNING]
-> **Beta: test it with files you can afford to lose.** The program may still have bugs nobody has
-> found yet. Do not put family photos, personal documents or the only copy of anything in here.
-> Keep anything irreplaceable somewhere else too.
+> **Beta: Teste es nur mit Dateien, deren Verlust du verkraften kannst.** Das Programm kann noch
+> Fehler enthalten, die bisher niemand gefunden hat. Leg hier keine Familienfotos, persönlichen
+> Dokumente oder die einzige Kopie von irgendetwas ab. Bewahre alles Unersetzliche zusätzlich
+> woanders auf.
 
 ---
 
-## What it is
+## Was es ist
 
-Tele2Drive mounts Telegram as a **disk drive** on Windows. After signing in, a drive letter
-appears in File Explorer, just like a USB stick: you copy, open, rename and delete files normally.
-Behind the scenes each file becomes a message in a private channel named **Tele2Drive**, created
-automatically in your own account.
+Tele2Drive bindet Telegram unter Windows als **Laufwerk** ein. Nach der Anmeldung erscheint im
+Explorer ein Laufwerksbuchstabe, genau wie bei einem USB-Stick: Du kopierst, öffnest, benennst um
+und löschst Dateien ganz normal. Im Hintergrund wird jede Datei zu einer Nachricht in einem privaten
+Kanal namens **Tele2Drive**, der automatisch in deinem eigenen Konto angelegt wird.
 
-Telegram does not limit how much you store in total, only the size of a single file (2 GB).
-Tele2Drive splits larger files into parts automatically, so from your side it is **unlimited
-space with no file-size limit**.
+Telegram begrenzt nicht, wie viel du insgesamt speicherst, sondern nur die Größe einer einzelnen
+Datei (2 GB). Tele2Drive teilt größere Dateien automatisch auf. Für dich ist das also
+**unbegrenzter Speicher ohne Größenlimit pro Datei**.
 
 ## Download
 
-| File | What it is |
+| Datei | Was es ist |
 |---|---|
-| [**Tele2Drive-Public-Setup.exe**](../../releases/latest/download/Tele2Drive-Public-Setup.exe) | Installs with a shortcut, starts with Windows and installs WinFsp |
-| [**Tele2Drive-Public-Portable.exe**](../../releases/latest/download/Tele2Drive-Public-Portable.exe) | Runs without installing; keeps data in the `Tele2Drive-dados` folder next to the .exe |
+| [**Tele2Drive-Public-Setup.exe**](../../releases/latest/download/Tele2Drive-Public-Setup.exe) | Installiert mit Verknüpfung, startet mit Windows und installiert WinFsp |
+| [**Tele2Drive-Public-Portable.exe**](../../releases/latest/download/Tele2Drive-Public-Portable.exe) | Läuft ohne Installation; speichert die Daten im Ordner `Tele2Drive-dados` neben der .exe |
 
-Both builds ship **without a Telegram app key**: on first run you paste your own `api_id`/`api_hash`
-from [my.telegram.org](https://my.telegram.org) (*API development tools*) — see
-[Telegram app key](#telegram-app-key-api_id--api_hash) below.
+Beide Versionen kommen **ohne Telegram-App-Schlüssel**: Beim ersten Start fügst du deine eigene
+`api_id`/`api_hash` von [my.telegram.org](https://my.telegram.org) (*API development tools*) ein –
+siehe [Telegram-App-Schlüssel](#telegram-app-schlüssel-api_id--api_hash) unten.
 
-Requirements: Windows 10 or 11 (64-bit) and a Telegram account. If Windows shows "Windows protected
-your PC", click **More info › Run anyway** (the program has no paid code-signing certificate).
+Voraussetzungen: Windows 10 oder 11 (64 Bit) und ein Telegram-Konto. Wenn Windows „Der Computer
+wurde durch Windows geschützt“ anzeigt, klicke auf **Weitere Informationen › Trotzdem ausführen**
+(das Programm hat kein kostenpflichtiges Code-Signatur-Zertifikat).
 
-## Features
+## Funktionen
 
-- **Easy sign-in:** QR code (default) or phone number, with two-step verification support.
-- **Saved login:** signs in by itself on start and after a reboot; without internet it keeps
-  retrying instead of losing the session.
-- **Drive in File Explorer:** drive letter of your choice, mounted automatically.
-- **Direct upload, no filling up C:** files copied to the drive go straight to Telegram with no
-  temporary copy and no disk cache. It can be slower, but it uses no local space. If you prefer
-  the fast copy (and direct editing of files), turn on **Options › Cache on disk** and pick the
-  cache size and folder, including on another disk.
-- **Optional encryption:** enable it in Options and every file is encrypted on your PC (AES-256)
-  before it goes to Telegram. Only a scrambled file with a random name remains there — nobody can
-  open it, not even Telegram itself. It only opens through Tele2Drive, with your account and your
-  password. Off by default.
-- **Sync schedule:** every 5 minutes up to once a day, or daily at a time you choose.
-- **Files of any size:** split into parts of up to 2 GB without you noticing.
-- **Move, rename and copy without re-uploading anything:** only the index changes.
-- **Import what is already in Telegram:** pull files from Saved Messages, groups and channels,
-  organised into Photos, Videos, Music, Documents, Programs, Archives and Other, using no extra
-  space.
-- **Folders = private channels:** each folder created on the drive becomes a private channel, and
-  each private channel created on your phone becomes a folder. Works both ways, renaming included.
-- **Several computers:** sign in with the same account on another PC and the drive looks the same;
-  changes are merged instead of one PC overwriting the other.
-- **Fast icons and thumbnails:** a load cache (size of your choice, from off up to 10 GB) plus
-  background pre-loading of thumbnails for photos, videos, PDFs, documents and program icons.
-- **System tray:** closing the window does not unmount anything; the app keeps running quietly.
-- **Update notice:** once a day the app asks GitHub whether a newer release exists and shows a
-  banner with a link to it. Nothing is downloaded or installed automatically.
-- **Log file** (`registro.log` inside the data folder) for troubleshooting.
+- **Einfache Anmeldung:** per QR-Code (Standard) oder Telefonnummer, mit Unterstützung für die
+  zweistufige Bestätigung.
+- **Gespeicherte Anmeldung:** meldet sich beim Start und nach einem Neustart selbst an; ohne
+  Internet versucht es weiter, statt die Sitzung zu verlieren.
+- **Laufwerk im Explorer:** Laufwerksbuchstabe nach Wahl, wird automatisch eingebunden.
+- **Direkter Upload, C: läuft nicht voll:** Dateien, die du aufs Laufwerk kopierst, gehen direkt
+  zu Telegram – ohne temporäre Kopie und ohne Festplatten-Cache. Das kann langsamer sein, belegt
+  aber keinen lokalen Platz. Wenn du lieber schnell kopierst (und Dateien direkt bearbeiten willst),
+  schalte **Optionen › Mit Festplatten-Cache** ein und wähle Größe und Ordner des Caches, auch auf
+  einem anderen Laufwerk.
+- **Optionale Verschlüsselung:** Schaltest du sie in den Optionen ein, wird jede Datei auf deinem
+  PC verschlüsselt (AES-256), bevor sie zu Telegram geht. Dort liegt dann nur eine unlesbare Datei
+  mit zufälligem Namen – niemand kann sie öffnen, nicht einmal Telegram selbst. Sie öffnet sich nur
+  über Tele2Drive, mit deinem Konto und deinem Passwort. Standardmäßig aus.
+- **Synchronisierungs-Zeitplan:** alle 5 Minuten bis einmal am Tag, oder täglich zu einer Uhrzeit
+  deiner Wahl.
+- **Dateien jeder Größe:** werden unbemerkt in Teile von bis zu 2 GB aufgeteilt.
+- **Verschieben, umbenennen und kopieren ohne erneutes Hochladen:** Nur der Index ändert sich.
+- **Importieren, was schon auf Telegram liegt:** Holt Dateien aus Gespeicherten Nachrichten,
+  Gruppen und Kanälen, sortiert in Fotos, Videos, Musik, Dokumente, Programme, Archive und
+  Sonstiges – ohne zusätzlichen Platz zu belegen.
+- **Ordner = private Kanäle:** Jeder Ordner, den du im Laufwerk anlegst, wird zu einem privaten
+  Kanal, und jeder private Kanal, den du auf dem Handy anlegst, wird zu einem Ordner. Funktioniert
+  in beide Richtungen, auch beim Umbenennen.
+- **Mehrere Computer:** Melde dich auf einem anderen PC mit demselben Konto an, und das Laufwerk
+  sieht genauso aus; Änderungen werden zusammengeführt, statt dass ein PC den anderen überschreibt.
+- **Schnelle Symbole und Vorschaubilder:** ein Lese-Cache (Größe nach Wahl, von aus bis 10 GB)
+  plus Vorladen von Vorschaubildern für Fotos, Videos, PDFs, Dokumente und Programmsymbole im
+  Hintergrund.
+- **Infobereich:** Das Schließen des Fensters trennt nichts; die App läuft im Hintergrund weiter.
+- **Update-Hinweis:** Die App fragt höchstens einmal pro Stunde bei GitHub nach, ob es ein neueres
+  Release gibt, und zeigt dann einen Hinweis mit Link. Es wird nichts automatisch heruntergeladen
+  oder installiert.
+- **Protokolldatei** (`registro.log` im Datenordner) für die Fehlersuche.
 
-## How it works
+## So funktioniert es
 
 ```
-Windows Explorer ──► T: (WinFsp + rclone; direct upload, no disk cache)
-                          │ WebDAV on 127.0.0.1 (random port + token)
+Windows-Explorer ──► T: (WinFsp + rclone; direkter Upload, kein Festplatten-Cache)
+                          │ WebDAV auf 127.0.0.1 (zufälliger Port + Token)
                           ▼
-                 built-in server (src/webdav.js)
-                   │ index: folders/files → messages   (src/index-store.js)
+                 eingebauter Server (src/webdav.js)
+                   │ Index: Ordner/Dateien → Nachrichten   (src/index-store.js)
                    ▼
-                 Telegram — private channel "Tele2Drive"   (src/telegram.js, GramJS/MTProto)
+                 Telegram – privater Kanal „Tele2Drive“   (src/telegram.js, GramJS/MTProto)
 ```
 
-- Every file becomes a message (document) in the private channel; anything above 1.9 GB is split
-  into parts.
-- **Streaming upload:** the bytes Windows copies are sent to Telegram in 512 KB chunks, several at
-  a time, with no temporary file. A file only enters the index after Telegram confirms it.
-- **Encryption (optional):** AES-256-CTR per file with a random master key. The index only holds
-  that key "wrapped" by your password (scrypt + AES-256-GCM); on the PC it is protected by Windows
-  (DPAPI). CTR mode allows opening any slice (video, thumbnail) without downloading the whole file.
-- The **index** lives in `dados\indice.json` and also in the channel (a pinned message). On a new
-  PC the app finds the channel and restores the index; with two PCs the indexes are merged
-  three-way.
-- Reads happen on demand: opening a video does not download the whole file. For icons and
-  thumbnails only the start of the file is read (and the icon section of `.exe` files).
-- The local server only accepts connections from `127.0.0.1` with a token regenerated on every
-  mount.
+- Jede Datei wird zu einer Nachricht (Dokument) im privaten Kanal; alles über 1,9 GB wird in Teile
+  aufgeteilt.
+- **Streaming-Upload:** Die Bytes, die Windows kopiert, gehen in 512-KB-Stücken, mehrere
+  gleichzeitig, an Telegram – ohne temporäre Datei. Eine Datei kommt erst in den Index, wenn
+  Telegram sie bestätigt hat.
+- **Verschlüsselung (optional):** AES-256-CTR pro Datei mit einem zufälligen Hauptschlüssel. Der
+  Index enthält diesen Schlüssel nur „verpackt“ mit deinem Passwort (scrypt + AES-256-GCM); auf dem
+  PC schützt ihn Windows (DPAPI). Der CTR-Modus erlaubt es, beliebige Ausschnitte zu öffnen (Video,
+  Vorschaubild), ohne die ganze Datei herunterzuladen.
+- Der **Index** liegt in `dados\indice.json` und zusätzlich im Kanal (als angeheftete Nachricht).
+  Auf einem neuen PC findet die App den Kanal und stellt den Index wieder her; bei zwei PCs werden
+  die Indizes per Drei-Wege-Abgleich zusammengeführt.
+- Gelesen wird bei Bedarf: Ein Video zu öffnen lädt nicht die ganze Datei herunter. Für Symbole und
+  Vorschaubilder wird nur der Anfang der Datei gelesen (und der Symbolbereich von `.exe`-Dateien).
+- Der lokale Server nimmt nur Verbindungen von `127.0.0.1` an, mit einem Token, das bei jedem
+  Einbinden neu erzeugt wird.
 
-## Telegram app key (api_id / api_hash)
+## Telegram-App-Schlüssel (api_id / api_hash)
 
-Tele2Drive talks to the **official Telegram API** through [GramJS](https://github.com/gram-js/gramjs),
-the same public API Telegram offers to developers who build their own clients. To use it, an
-application has to be registered at [my.telegram.org](https://my.telegram.org) (*API development
-tools*), which hands out two values:
+Tele2Drive spricht über [GramJS](https://github.com/gram-js/gramjs) mit der **offiziellen
+Telegram-API** – derselben öffentlichen API, die Telegram Entwicklern eigener Clients anbietet. Um
+sie zu nutzen, muss eine Anwendung auf [my.telegram.org](https://my.telegram.org) (*API development
+tools*) registriert werden. Dort bekommst du zwei Werte:
 
-| Value | What it is |
+| Wert | Was es ist |
 |---|---|
-| `api_id` | number that identifies the application to Telegram |
-| `api_hash` | secret code that goes with the `api_id` |
+| `api_id` | Zahl, die die Anwendung gegenüber Telegram ausweist |
+| `api_hash` | geheimer Code, der zur `api_id` gehört |
 
-There are two ways to supply a key:
+Es gibt zwei Wege, einen Schlüssel anzugeben:
 
-1. **Built in** — `src/chave-api.dat` is baked into the build, so whoever installs it only has to
-   sign in. This is how the personal build works.
-2. **Your own** — *Options › Telegram app key › Use my own api_id and api_hash*. The **public**
-   build ships without a key, so it opens on this form. The hash is stored in `config.json`
-   encrypted with Windows DPAPI and is never shown again after saving. Changing the key signs the
-   user out, because the session belongs to the old `api_id`.
+1. **Eingebaut** – `src/chave-api.dat` wird in den Build gepackt, sodass man sich nach der
+   Installation nur noch anmelden muss. So funktioniert die persönliche Version.
+2. **Eigener Schlüssel** – *Optionen › Telegram-App-Schlüssel › Eigene api_id und eigenen api_hash
+   verwenden*. Die **öffentliche** Version kommt ohne Schlüssel und öffnet deshalb direkt dieses
+   Formular. Der Hash wird in `config.json` mit Windows-DPAPI verschlüsselt gespeichert und nach dem
+   Speichern nie wieder angezeigt. Wenn du den Schlüssel änderst, wirst du abgemeldet, weil die
+   Sitzung zur alten `api_id` gehört.
 
-**Why the key is not in this repository:** the API terms require every developer to keep their
-`api_hash` secret. If it were public, anyone could use it in other programs, and abuse could get
-the key blocked. `src/chave-api.dat` is therefore gitignored, and so is `.apikey.txt`. If you build
-from source, register your own application and write your key:
+**Warum der Schlüssel nicht in diesem Repository liegt:** Die API-Bedingungen verlangen, dass jeder
+Entwickler seinen `api_hash` geheim hält. Wäre er öffentlich, könnte ihn jeder in anderen Programmen
+verwenden, und Missbrauch könnte zur Sperrung des Schlüssels führen. `src/chave-api.dat` steht
+deshalb in der `.gitignore`, ebenso `.apikey.txt`. Wenn du aus dem Quellcode baust, registriere
+deine eigene Anwendung und speichere deinen Schlüssel:
 
 ```bash
 node build/definir-chave.js <api_id> <api_hash>
 ```
 
-Never use the keys of official Telegram clients (Android, iPhone, Desktop): it is against the terms
-and can get accounts blocked.
+Verwende niemals die Schlüssel offizieller Telegram-Clients (Android, iPhone, Desktop): Das
+verstößt gegen die Bedingungen und kann zur Sperrung von Konten führen.
 
-> Tele2Drive uses the official API but is not made by or affiliated with Telegram.
+> Tele2Drive nutzt die offizielle API, wird aber nicht von Telegram entwickelt und steht in keiner
+> Verbindung zu Telegram.
 
-## FAQ
+## Häufige Fragen
 
-**Is it official? Is it safe for my account?** It uses the official Telegram API with its own key,
-registered at Telegram's developer portal. It is not a Telegram app, but it connects the way
-Telegram allows and documents.
+**Ist das offiziell? Ist es sicher für mein Konto?** Es nutzt die offizielle Telegram-API mit einem
+eigenen Schlüssel, der im Entwicklerportal von Telegram registriert ist. Es ist keine Telegram-App,
+verbindet sich aber so, wie Telegram es erlaubt und dokumentiert.
 
-**Is it free?** Yes. The space comes from your own Telegram account, which is free. No Premium
-needed.
+**Ist es kostenlos?** Ja. Der Speicher kommt aus deinem eigenen Telegram-Konto, das kostenlos ist.
+Premium ist nicht nötig.
 
-**Can anyone else see my files?** No. They live in private channels of your account with no public
-link. The program has no server of its own.
+**Kann jemand anderes meine Dateien sehen?** Nein. Sie liegen in privaten Kanälen deines Kontos
+ohne öffentlichen Link. Das Programm hat keinen eigenen Server.
 
-**If I uninstall it, do I lose my files?** No. Everything stays in your Telegram; install it again,
-sign in with the same account and the drive comes back.
+**Verliere ich meine Dateien, wenn ich es deinstalliere?** Nein. Alles bleibt in deinem Telegram.
+Installiere es erneut, melde dich mit demselben Konto an, und das Laufwerk ist wieder da.
 
-**What is it not good for?** Files that change all the time (databases, an installed game). Use it
-to store and read: photos, videos, documents, installers, courses and backups.
+**Wofür ist es nicht geeignet?** Für Dateien, die sich ständig ändern (Datenbanken, ein
+installiertes Spiel). Nutze es zum Speichern und Lesen: Fotos, Videos, Dokumente, Installer, Kurse
+und Backups.
 
-**Why did copying get slower?** Since 0.10 the copy goes **straight** to Telegram without passing
-through a cache on C:. The Windows progress bar shows the real upload speed. If you prefer the fast
-copy, choose **Options › Cache on disk**.
+**Warum ist das Kopieren langsamer geworden?** Seit 0.10 geht die Kopie **direkt** zu Telegram,
+ohne Umweg über einen Cache auf C:. Der Fortschrittsbalken von Windows zeigt die echte
+Upload-Geschwindigkeit. Wenn du lieber schnell kopierst, wähle **Optionen › Mit Festplatten-Cache**.
 
-**What if I forget the encryption password?** Encrypted files cannot be recovered by anyone.
-That is why it is optional and off by default. Write the password down somewhere safe.
+**Was ist, wenn ich das Verschlüsselungspasswort vergesse?** Dann kann niemand die verschlüsselten
+Dateien wiederherstellen. Deshalb ist die Verschlüsselung optional und standardmäßig aus. Schreib
+dir das Passwort an einem sicheren Ort auf.
 
-**Is WinFsp required?** It ships with the installer. Without it the app falls back to the native
-Windows mode, limited to 50 MB per file.
+**Ist WinFsp nötig?** Es wird mit dem Installer mitgeliefert. Ohne WinFsp weicht die App auf den
+nativen Windows-Modus aus, der auf 50 MB pro Datei begrenzt ist.
 
-## Build from source
+**Was passiert mit meinen Ordnern, wenn ich von der englischen Version wechsle?** Die deutsche
+Version benennt die Kategorie-Ordner beim Start einmalig um (z. B. `Photos` → `Fotos`, `Other` →
+`Sonstiges`). Dabei ändert sich nur der Index; nichts wird neu hochgeladen. Nutze auf einem Konto
+nicht die englische und die deutsche Version gleichzeitig, sonst benennen beide die Ordner immer
+wieder hin und her.
 
-Requires **Node.js 20+** and Windows.
+## Aus dem Quellcode bauen
+
+Benötigt **Node.js 20+** und Windows.
 
 ```bash
-git clone https://github.com/dimzfrantic/tele2drive.git
-cd tele2drive
+git clone https://github.com/BassBoost1981/Tele2Drive-GER.git
+cd Tele2Drive-GER
 npm install
 ```
 
-1. **Telegram app key:** create an app at [my.telegram.org](https://my.telegram.org) → *API
-   development tools* and store your `api_id`/`api_hash` (written encrypted to
-   `src/chave-api.dat`, which is not in the repository):
+1. **Telegram-App-Schlüssel:** Lege auf [my.telegram.org](https://my.telegram.org) → *API
+   development tools* eine App an und speichere deine `api_id`/`api_hash` (wird verschlüsselt in
+   `src/chave-api.dat` geschrieben, die nicht im Repository liegt):
    ```bash
    node build/definir-chave.js <api_id> <api_hash>
    ```
-2. **Support binaries** in `vendor/` (not in the repository, they are binaries):
-   - `vendor/rclone.exe` — [rclone for Windows 64-bit](https://rclone.org/downloads/) (MIT)
-   - `vendor/winfsp.msi` — [WinFsp 2.x](https://github.com/winfsp/winfsp/releases) (GPLv3 with
-     FLOSS exception)
-3. Run and build:
-   - `rodar.bat` — open in development mode
-   - `npm test` — test suites (the real drive test needs WinFsp installed)
-   - `npm run dist:personal` — installer + portable into `dist\` (app key embedded)
-   - `npm run dist:public` — installer + portable into `dist-public\` (no app key; the user enters
-     their own)
-   - `npm run dist` — both
+2. **Hilfsprogramme** in `vendor/` (nicht im Repository, weil es Binärdateien sind):
+   - `vendor/rclone.exe` – [rclone für Windows 64 Bit](https://rclone.org/downloads/) (MIT)
+   - `vendor/winfsp.msi` – [WinFsp 2.x](https://github.com/winfsp/winfsp/releases) (GPLv3 mit
+     FLOSS-Ausnahme)
+3. Starten und bauen:
+   - `rodar.bat` – im Entwicklungsmodus öffnen
+   - `npm test` – Testsuiten (der echte Laufwerkstest braucht ein installiertes WinFsp)
+   - `npm run dist:personal` – Installer + portable Version nach `dist\` (App-Schlüssel eingebaut)
+   - `npm run dist:public` – Installer + portable Version nach `dist-public\` (kein App-Schlüssel;
+     man gibt den eigenen ein)
+   - `npm run dist` – beides
 
-Helper scripts:
+Hilfsskripte:
 
-| Command | What it does |
+| Befehl | Was er tut |
 |---|---|
-| `node build/verify-asar.js [--public]` | checks a packaged bundle: English UI, categories, key present (personal) or absent (public) |
-| `node build/check-wiring.js` | every element id used by the renderer exists in the HTML |
-| `node build/verify-login-flow.js` | drives the login screen in Electron |
-| `npm run clean` | removes electron-builder/NSIS staging left in `%TEMP%` (`-- --all` also removes `dist\win-unpacked`) |
-| `python3 build/gerar-icone-tele2drive.py` | regenerates `assets/icon.png` and `assets/icon.ico` |
+| `node build/verify-asar.js [--public]` | prüft ein gepacktes Bundle: deutsche Oberfläche, Kategorien, Schlüssel vorhanden (persönlich) oder nicht (öffentlich) |
+| `node build/check-wiring.js` | prüft, ob jede Element-ID, die die Oberfläche benutzt, im HTML existiert |
+| `node build/verify-login-flow.js` | testet den Anmeldebildschirm in Electron |
+| `npm run clean` | entfernt Reste von electron-builder/NSIS in `%TEMP%` (`-- --all` entfernt auch `dist\win-unpacked`) |
+| `python3 build/gerar-icone-tele2drive.py` | erzeugt das **alte** Symbol der englischen Version – überschreibt das deutsche Logo in `assets/` |
 
-Build notes, the differences against upstream and the known limitations are in
-[PROJECT-NOTES.md](PROJECT-NOTES.md).
+Build-Hinweise, die Unterschiede zum Original und die bekannten Einschränkungen stehen (auf
+Englisch) in [PROJECT-NOTES.md](PROJECT-NOTES.md).
 
-## Project structure
+## Projektstruktur
 
-| Folder / file | What it is |
+| Ordner / Datei | Was es ist |
 |---|---|
-| `main.js`, `preload.js` | Electron main process, tray and the safe bridge to the UI |
-| `renderer/` | interface (HTML, CSS, JS) |
-| `src/engine.js` | ties everything together: login, index, server, mount, sync |
-| `src/telegram.js` | Telegram connection (GramJS), chunked upload/download, preview cache |
-| `src/webdav.js` | local WebDAV server the drive talks to |
-| `src/index-store.js` | index of folders and files |
-| `src/mount.js` | mounting with rclone + WinFsp (or `net use`) |
-| `src/sync.js`, `src/pastas.js` | conversation sync and folders = private channels |
-| `src/previas.js`, `src/miniaturas.js` | load cache and icon/thumbnail pre-loader |
-| `src/cifra.js` | optional file encryption (password key vault, AES-256) |
-| `src/chave-api.js` | reads/writes the embedded Telegram app key |
-| `test/` | automated tests (`npm test`) |
-| `build/` | icon generator, installer script (WinFsp), key writer, verification helpers |
+| `main.js`, `preload.js` | Electron-Hauptprozess, Infobereich und die sichere Brücke zur Oberfläche |
+| `renderer/` | Oberfläche (HTML, CSS, JS) |
+| `src/engine.js` | verbindet alles: Anmeldung, Index, Server, Einbinden, Synchronisierung |
+| `src/telegram.js` | Telegram-Verbindung (GramJS), Upload/Download in Stücken, Vorschau-Cache |
+| `src/webdav.js` | lokaler WebDAV-Server, mit dem das Laufwerk spricht |
+| `src/index-store.js` | Index der Ordner und Dateien |
+| `src/mount.js` | Einbinden mit rclone + WinFsp (oder `net use`) |
+| `src/sync.js`, `src/pastas.js` | Chat-Synchronisierung und Ordner = private Kanäle |
+| `src/previas.js`, `src/miniaturas.js` | Lese-Cache und Vorlader für Symbole/Vorschaubilder |
+| `src/cifra.js` | optionale Dateiverschlüsselung (Schlüsseltresor mit Passwort, AES-256) |
+| `src/chave-api.js` | liest/schreibt den eingebauten Telegram-App-Schlüssel |
+| `test/` | automatische Tests (`npm test`) |
+| `build/` | Symbolgenerator, Installer-Skript (WinFsp), Schlüssel-Skript, Prüfhilfen |
 
-Important code rule: never use `fs.*Sync` on drive letters inside the main process. It serves the
-drive's files itself, and a synchronous call freezes everything. Use `fs.promises`.
+Wichtige Regel im Code: Verwende im Hauptprozess niemals `fs.*Sync` auf Laufwerksbuchstaben. Der
+Hauptprozess liefert die Dateien des Laufwerks selbst aus, und ein synchroner Aufruf friert alles
+ein. Verwende `fs.promises`.
 
-## Security and privacy
+## Sicherheit und Datenschutz
 
-- **Everyone uses their own account.** Channel, index and session stay on the machine and account
-  of whoever is using it.
-- **Session encrypted by Windows** (DPAPI, through Electron's `safeStorage`), with a backup copy of
-  the config file. Lost the PC? End the session on your phone under Settings › Devices.
-- **Optional file encryption** with your own password: not even Telegram can open the contents.
-- **The program never asks for your account password**, only the Telegram code or the two-step
-  password if you have one.
-- **No telemetry**, no third-party server in the middle: your PC talks straight to Telegram.
-- **Beta:** Tele2Drive is still being tested. Do not use it as the only place for important files.
-  Telegram was not designed as a backup service either: keep a copy of anything irreplaceable in
-  more than one place.
+- **Jeder nutzt sein eigenes Konto.** Kanal, Index und Sitzung bleiben auf dem Rechner und im Konto
+  der Person, die es nutzt.
+- **Sitzung von Windows verschlüsselt** (DPAPI, über `safeStorage` von Electron), mit einer
+  Sicherungskopie der Konfigurationsdatei. PC verloren? Beende die Sitzung auf dem Handy unter
+  Einstellungen › Geräte.
+- **Optionale Dateiverschlüsselung** mit deinem eigenen Passwort: Nicht einmal Telegram kann die
+  Inhalte öffnen.
+- **Das Programm fragt nie nach deinem Kontopasswort**, nur nach dem Telegram-Code oder dem
+  Passwort der zweistufigen Bestätigung, falls du eines hast.
+- **Keine Telemetrie**, kein fremder Server dazwischen: Dein PC spricht direkt mit Telegram.
+- **Beta:** Tele2Drive wird noch getestet. Nutze es nicht als einzigen Ort für wichtige Dateien.
+  Telegram ist auch nicht als Backup-Dienst gedacht: Bewahre von allem Unersetzlichen eine Kopie an
+  mehr als einem Ort auf.
 
-## License and credits
+## Lizenz und Danksagung
 
-Free to use personally and at work; see [LICENSE](LICENSE) (English) and the original
-[LICENCA.txt](LICENCA.txt) (Portuguese, authoritative). Not affiliated with Telegram.
+Kostenlos für den privaten und beruflichen Gebrauch; siehe [LICENSE](LICENSE) (Englisch) und die
+originale [LICENCA.txt](LICENCA.txt) (Portugiesisch, maßgeblich). Keine Verbindung zu Telegram.
 
-Original program **Xerife TeleDisco** © 2026 **Xerife Tech** ·
+Ursprüngliches Programm **Xerife TeleDisco** © 2026 **Xerife Tech** ·
 [youtube.com/@xerifetech](https://www.youtube.com/@xerifetech) ·
 [github.com/XerifeTech-code/xerife-teledisco](https://github.com/XerifeTech-code/xerife-teledisco)
 
-English fork and rebrand: **dimzfrantic**.
+Englischer Fork und Rebranding: **dimzfrantic** ·
+[github.com/dimzfrantic/Tele2Drive](https://github.com/dimzfrantic/Tele2Drive)
 
-Built with [Electron](https://www.electronjs.org/), [GramJS](https://github.com/gram-js/gramjs)
-(MIT), [rclone](https://rclone.org/) (MIT) and [WinFsp](https://winfsp.dev/) (GPLv3 with FLOSS
-exception; see `vendor/LICENSE-winfsp.txt`).
+Deutsche Version: **BassBoost1981**.
+
+Gebaut mit [Electron](https://www.electronjs.org/), [GramJS](https://github.com/gram-js/gramjs)
+(MIT), [rclone](https://rclone.org/) (MIT) und [WinFsp](https://winfsp.dev/) (GPLv3 mit
+FLOSS-Ausnahme; siehe `vendor/LICENSE-winfsp.txt`).

@@ -10,30 +10,34 @@ const { keyOf } = require('./index-store');
 const PASTA_RAIZ = '/Telegram';
 
 const CATEGORIAS = [
-  ['Photos', /^(jpe?g|png|gif|webp|bmp|heic|heif|tiff?|svg|ico|raw|cr2|nef|dng|psd)$/],
+  ['Fotos', /^(jpe?g|png|gif|webp|bmp|heic|heif|tiff?|svg|ico|raw|cr2|nef|dng|psd)$/],
   ['Videos', /^(mp4|mkv|avi|mov|wmv|flv|webm|m4v|3gp|ts|mts|m2ts|mpe?g|vob)$/],
-  ['Music', /^(mp3|wav|flac|aac|ogg|oga|opus|m4a|wma|aiff?|mid|midi)$/],
-  ['Documents', /^(pdf|docx?|xlsx?|xlsm|pptx?|txt|rtf|odt|ods|odp|csv|epub|mobi|azw3?|md|json|xml|html?|srt|ass)$/],
-  ['Programs', /^(exe|msi|msix|appx|apk|apks|xapk|apkm|aab|dmg|pkg|deb|rpm|appimage|bat|cmd|ps1|jar|sh|reg)$/],
-  ['Archives', /^(zip|rar|7z|tar|gz|tgz|bz2|xz|zst|iso|img|cab)$/],
+  ['Musik', /^(mp3|wav|flac|aac|ogg|oga|opus|m4a|wma|aiff?|mid|midi)$/],
+  ['Dokumente', /^(pdf|docx?|xlsx?|xlsm|pptx?|txt|rtf|odt|ods|odp|csv|epub|mobi|azw3?|md|json|xml|html?|srt|ass)$/],
+  ['Programme', /^(exe|msi|msix|appx|apk|apks|xapk|apkm|aab|dmg|pkg|deb|rpm|appimage|bat|cmd|ps1|jar|sh|reg)$/],
+  ['Archive', /^(zip|rar|7z|tar|gz|tgz|bz2|xz|zst|iso|img|cab)$/],
 ];
 
-// Folder names from the Portuguese build -> English build.
+// Folder names from the Portuguese and English builds -> German build.
 // Only the index is renamed: no message is re-uploaded, moved or deleted on Telegram.
-const CATEGORIAS_ANTIGAS = { Fotos: 'Photos', 'Vídeos': 'Videos', 'Músicas': 'Music', Documentos: 'Documents', Programas: 'Programs', Compactados: 'Archives', Outros: 'Other' };
+// (Portuguese "Fotos" is already the German name, and "Videos" is the same in English and German.)
+const CATEGORIAS_ANTIGAS = {
+  'Vídeos': 'Videos', 'Músicas': 'Musik', Documentos: 'Dokumente', Programas: 'Programme', Compactados: 'Archive', Outros: 'Sonstiges',
+  Photos: 'Fotos', Music: 'Musik', Documents: 'Dokumente', Programs: 'Programme', Archives: 'Archive', Other: 'Sonstiges',
+};
 const RE_CATEGORIA_ANTIGA = new RegExp('^' + PASTA_RAIZ + '/([^/]+)/(' + Object.keys(CATEGORIAS_ANTIGAS).join('|') + ')$');
 
 function categoria(nome, mime) {
   const ext = path.extname(nome || '').slice(1).toLowerCase();
   for (const [cat, re] of CATEGORIAS) if (re.test(ext)) return cat;
   const m = String(mime || '');
-  if (m.startsWith('image/')) return 'Photos';
+  if (m.startsWith('image/')) return 'Fotos';
   if (m.startsWith('video/')) return 'Videos';
-  if (m.startsWith('audio/')) return 'Music';
-  if (/pdf|msword|officedocument|text\//.test(m)) return 'Documents';
-  if (/android\.package|msdownload|x-msi/.test(m)) return 'Programs';
-  if (/zip|rar|7z|compressed|tar/.test(m)) return 'Archives';
-  return 'Other';
+  if (m.startsWith('audio/')) return 'Musik';
+  if (/pdf|msword|officedocument|text\//.test(m)) return 'Dokumente';
+  if (/android\.package|msdownload|x-msi/.test(m)) return 'Programme';
+  if (/zip|rar|7z|compressed|tar/.test(m)) return 'Archive';
+  return 'Sonstiges';
 }
 
 /** Nome válido no Windows. */
@@ -91,14 +95,14 @@ async function importarConversas(tg, index, conversas, { log, progresso, cancela
     c.lastId = maior;
     c.sinc = Date.now();
     index.changed();
-    if (log) log(`Sync: ${c.title} -> ${novos} new file(s).`);
+    if (log) log(`Synchronisierung: ${c.title} -> ${novos} neue Datei(en).`);
   }
   return total;
 }
 
 /**
- * Renames legacy Portuguese category folders (\Telegram\<chat>\Fotos) to the English
- * ones. Idempotent: a second run finds nothing to do. Only index paths change, so no
+ * Renames legacy Portuguese and English category folders (\Telegram\<chat>\Photos) to the
+ * German ones. Idempotent: a second run finds nothing to do. Only index paths change, so no
  * file is re-uploaded and the Telegram messages stay where they are.
  */
 function migrarCategorias(index, log) {
@@ -110,11 +114,11 @@ function migrarCategorias(index, log) {
   for (const p of alvos) {
     const m = p.match(RE_CATEGORIA_ANTIGA);
     const novo = `${PASTA_RAIZ}/${m[1]}/${CATEGORIAS_ANTIGAS[m[2]]}`;
-    if (index.get(novo)) { if (log) log(`Category migration: kept ${p} (${novo} already exists).`); continue; }
+    if (index.get(novo)) { if (log) log(`Kategorie-Migration: ${p} behalten (${novo} existiert bereits).`); continue; }
     try { index.move(p, novo); movidos++; }
-    catch (e) { if (log) log(`Category migration failed for ${p}:`, e.message); }
+    catch (e) { if (log) log(`Kategorie-Migration fehlgeschlagen für ${p}:`, e.message); }
   }
-  if (movidos && log) log(`Category migration: ${movidos} folder(s) renamed to English.`);
+  if (movidos && log) log(`Kategorie-Migration: ${movidos} Ordner auf Deutsch umbenannt.`);
   return movidos;
 }
 
@@ -215,7 +219,7 @@ async function reconciliarMensagensPrincipal(tg, index, log, apagarOrfas) {
     removidos++;
     if (apagarOrfas && restos.length > 1) await apagarOrfas(restos).catch(() => {});
   }
-  if (removidos && log) log(`Main channel: ${removidos} file(s) deleted on Telegram removed from the drive.`);
+  if (removidos && log) log(`Hauptkanal: ${removidos} auf Telegram gelöschte Datei(en) aus dem Laufwerk entfernt.`);
   return removidos;
 }
 
